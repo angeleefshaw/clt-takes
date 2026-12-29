@@ -1,10 +1,20 @@
 # These checks run automatically before every commit.
 # If one fails, the commit is stopped.
 repos:
-  - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
+  # Windows Smart App Control blocks gitleaks.exe, so these run through Python.
+  # GitHub Actions still runs gitleaks after each push.
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
     hooks:
-      - id: gitleaks # looks for API keys, tokens and passwords
+      - id: detect-secrets # looks for API keys, tokens and passwords
+        entry: python -m detect_secrets.pre_commit_hook
+  - repo: local
+    hooks:
+      - id: anthropic-key # detect-secrets has no rule for this kind of key
+        name: detect Anthropic API keys
+        language: pygrep
+        entry: sk-ant-[A-Za-z0-9_-]{20,}
+        types: [text]
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -12,6 +22,7 @@ repos:
       - id: check-added-large-files
       - id: check-yaml
       - id: check-toml
+        entry: python -m pre_commit_hooks.check_toml
       - id: end-of-file-fixer
       - id: trailing-whitespace
   - repo: https://github.com/astral-sh/ruff-pre-commit
