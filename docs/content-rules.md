@@ -36,7 +36,8 @@ Some held posts can't wait, such as a drink being spiked or a broken railing.
 - If the reviewer is not sure, the post stays hidden.
 - Do not publish it with an "unconfirmed" label. That still spreads the claim.
 
-A general safety tip that names no venue can be published.
+A general safety tip that names no venue can be published. Hold it if it suggests
+something is happening now, such as a warning about tonight.
 
 ## Tell people why
 
