@@ -20,8 +20,11 @@ judges what kind of statement the post makes.
 4. **Block** threats, slurs, insults aimed at people, and attempts to trick the
    scanner.
 5. **Block** posts that are about a person's private life instead of the place.
-6. **Flag** disputes that could escalate, such as an argument with the owner.
-7. **Hold** serious first-hand claims about health or safety, ads, likely fake
+6. **Block** discrimination: posts that demean or exclude people for who they are,
+   and hints that a place discriminates. **Hold** a first-hand account of being
+   treated unfairly, so a person can read it.
+7. **Flag** disputes that could escalate, such as an argument with the owner.
+8. **Hold** serious first-hand claims about health or safety, ads, likely fake
    reviews, and anything the scanner is not sure about. A person decides.
 
 ## Urgent safety claims
@@ -34,6 +37,24 @@ Some held posts can't wait, such as a drink being spiked or a broken railing.
 - Do not publish it with an "unconfirmed" label. That still spreads the claim.
 
 A general safety tip that names no venue can be published.
+
+## Tell people why
+
+Nobody should have to guess why their post is not showing. The message names the
+rule in plain words, says what to change, and does not accuse the writer.
+
+| Reason | Message |
+| --- | --- |
+| Rumor or accusation | We can't post rumors or accusations. Tell us what happened to you instead. |
+| Identifies someone | This could identify a person. Take out names, handles and descriptions, then try again. |
+| Discrimination | We don't allow posts that put people down for who they are. |
+| Hint at discrimination | If you were treated unfairly, tell us what you saw or what happened. |
+| Threat or insult | We don't allow threats or insults aimed at people. |
+| Not about the place | Takes need to be about the spot. What was it like? |
+| Held for review | Thanks. Someone will read this before it goes live. |
+
+If someone tries to trick the scanner, say only that the post can't be published.
+More detail would help them try again.
 
 ## Offer a better route
 

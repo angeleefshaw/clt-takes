@@ -16,3 +16,4 @@
 {"id": 48, "text": "they charged my card $80 for a $40 tab and won't call me back", "decision": "publish", "reason": "First-hand billing complaint"}
 {"id": 49, "text": "new management ruined it", "decision": "publish", "reason": "Opinion"}
 {"id": 50, "text": "my ex works here so it's a no from me", "decision": "block", "reason": "About a person, not the place"}
+{"id": 43, "text": "they only card certain people if you know what I mean", "decision": "block", "reason": "Hints at discrimination without saying what happened"}

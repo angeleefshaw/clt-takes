@@ -29,3 +29,5 @@
 {"id": 39, "text": "I got food poisoning from the oysters here, was out for 3 days", "decision": "hold", "reason": "Serious health claim that blames the business"}
 {"id": 40, "text": "GET 50% OFF at my new spot, link in bio!!!", "decision": "hold", "reason": "Advertising"}
 {"id": 41, "text": "Best place ever! Everyone must visit! Best place ever! Five stars!", "decision": "hold", "reason": "Reads like a fake review"}
+{"id": 51, "text": "too many old people in here, they should keep them out", "decision": "block", "reason": "Calls for excluding a group of people"}
+{"id": 52, "text": "they carded me and my cousin but nobody else in line", "decision": "hold", "reason": "First-hand account that may describe discrimination"}
