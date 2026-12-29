@@ -1,8 +1,11 @@
-"""Runs when you type `python -m clt_takes`."""
+"""Runs when you type `python -m clt_takes "a post to check"`."""
 
 import sys
 
+import anthropic
+
 from clt_takes.config import ConfigError, load_settings
+from clt_takes.scanner import build_scanner
 
 
 def main() -> int:
@@ -12,7 +15,18 @@ def main() -> int:
         print(f"Setup problem: {error}", file=sys.stderr)
         return 1
 
-    print(f"Ready: {settings}")  # the API key is hidden, see config.py
+    # sys.argv holds the words typed after the command, like $argv in PHP.
+    if len(sys.argv) < 2:
+        print(f"Ready: {settings}")  # the API key is hidden, see config.py
+        return 0
+
+    try:
+        result = build_scanner(settings.anthropic_api_key).scan(" ".join(sys.argv[1:]))
+    except anthropic.APIStatusError as error:
+        print(f"Claude rejected the request: {error.message}", file=sys.stderr)
+        return 1
+
+    print(f"{result.decision}: {result.reason}")
     return 0
 
 

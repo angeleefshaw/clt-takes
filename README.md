@@ -4,8 +4,8 @@ An AI scanner that decides whether an anonymous take on a local bar, club or
 restaurant is safe to publish. It is the first piece of a planned voting app for
 Charlotte, NC.
 
-**Status:** early. The rules and first labeled posts are here. The scanner is not
-built yet.
+**Status:** early. The rules, labeled posts and first scanner are here. The scanner
+has not been scored against the labeled posts yet.
 
 - [Content rules](docs/content-rules.md): what gets published, flagged, held or blocked
 - [Labeled posts](evals/posts.jsonl): made-up posts with the correct decision,
@@ -31,9 +31,21 @@ in every new clone, because git does not copy hooks.
 Copy `.env.example` to `.env`, add your real key to `.env`, then run:
 
 ```
-uv run --env-file .env python -m clt_takes
+uv run --env-file .env python -m clt_takes "The patio is great"
 uv run python -m pytest
 ```
+
+The first command sends the post to Claude and costs a small amount. The tests use
+fake answers, so they are free and need no key.
+
+## How the scanner works
+
+1. It sends Claude the content rules and one post.
+2. Claude answers with a decision and a short reason.
+3. If the answer is missing, broken or unfinished, the post is held for a person.
+
+The post is sent as data, separate from the rules, to make it harder for a post to
+give the scanner instructions. That lowers the risk but does not remove it.
 
 ## How secrets are protected
 
