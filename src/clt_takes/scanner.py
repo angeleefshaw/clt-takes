@@ -103,7 +103,7 @@ class Scanner:
         return ScanResult(verdict.decision, verdict.reason)
 
 
-def build_scanner(api_key: str) -> Scanner:
+def build_scanner(api_key: str, model: str = MODEL) -> Scanner:
     # The SDK retries brief failures twice by itself.
     client = anthropic.Anthropic(api_key=api_key, timeout=30.0)
-    return Scanner(client, RULES_PATH.read_text(encoding="utf-8"))
+    return Scanner(client, RULES_PATH.read_text(encoding="utf-8"), model)

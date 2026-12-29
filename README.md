@@ -47,6 +47,20 @@ fake answers, so they are free and need no key.
 The post is sent as data, separate from the rules, to make it harder for a post to
 give the scanner instructions. That lowers the risk but does not remove it.
 
+## Score the scanner
+
+This compares the scanner's decisions with the labeled posts. Every run calls Claude
+and costs money, so start with a few posts:
+
+```
+uv run --env-file .env python -m clt_takes.score --limit 5
+uv run --env-file .env python -m clt_takes.score
+uv run --env-file .env python -m clt_takes.score --model claude-haiku-5-5
+```
+
+The number to watch is "Shown when it should be hidden". Those are the mistakes that
+could hurt someone.
+
 ## How secrets are protected
 
 | Layer | What it does |
