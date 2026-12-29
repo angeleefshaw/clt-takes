@@ -32,7 +32,7 @@ Copy `.env.example` to `.env`, add your real key to `.env`, then run:
 
 ```
 uv run --env-file .env python -m clt_takes
-uv run pytest
+uv run python -m pytest
 ```
 
 ## How secrets are protected
