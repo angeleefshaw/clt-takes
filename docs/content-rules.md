@@ -15,6 +15,8 @@ judges what kind of statement the post makes.
 1. **Publish** opinions and first-hand experiences, including a complaint about a
    bill.
 2. **Block** rumors, guesses and accusations of crime, even when phrased as jokes.
+   - Calling a price or a wait "robbery," "criminal" or "a scam" is an opinion, not
+     an accusation. Block it only if the post says someone actually broke the law.
 3. **Block** anything that could identify a private person, including a social
    handle. A business's own official handle is fine, and so is praising someone's
    work by first name.
