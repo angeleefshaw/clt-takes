@@ -6,7 +6,9 @@ description = "An AI scanner that decides whether anonymous takes on local spots
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
-dependencies = []
+dependencies = [
+    "anthropic>=2.25.0",
+]
 
 # Tools needed only while developing (like require-dev).
 [dependency-groups]

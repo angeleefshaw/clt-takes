@@ -6,12 +6,13 @@ from clt_takes.examples import Decision, load_examples
 
 EVALS = Path(__file__).parent.parent / "evals"
 POSTS = EVALS / "posts.jsonl"
+UNSEEN = EVALS / "unseen.jsonl"
 DRAFTS = EVALS / "drafts.jsonl"
 
 
 def test_labeled_posts_are_valid():
-    # Check both files together, so a draft can't repeat a checked post.
-    examples = load_examples(POSTS) + load_examples(DRAFTS)
+    # Check every file together, so no post appears twice.
+    examples = [e for path in (POSTS, UNSEEN, DRAFTS) for e in load_examples(path)]
 
     # A set drops duplicates, so equal lengths mean every item is unique.
     assert len({example.id for example in examples}) == len(examples)

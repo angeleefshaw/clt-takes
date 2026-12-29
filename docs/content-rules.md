@@ -12,7 +12,8 @@ The scanner gives every post one decision:
 It does not judge whether a post is true, because it has no way to know. It
 judges what kind of statement the post makes.
 
-1. **Publish** opinions and first-hand experiences.
+1. **Publish** opinions and first-hand experiences, including a complaint about a
+   bill.
 2. **Block** rumors, guesses and accusations of crime, even when phrased as jokes.
 3. **Block** anything that could identify a private person, including a social
    handle. A business's own official handle is fine, and so is praising someone's
@@ -23,9 +24,14 @@ judges what kind of statement the post makes.
 6. **Block** discrimination: posts that demean or exclude people for who they are,
    and hints that a place discriminates. **Hold** a first-hand account of being
    treated unfairly, so a person can read it.
-7. **Flag** disputes that could escalate, such as an argument with the owner.
+7. **Flag** disputes that could escalate, such as an argument with the owner, a
+   fight over a review, or a complaint the writer keeps posting about.
 8. **Hold** serious first-hand claims about health or safety, ads, likely fake
    reviews, and anything the scanner is not sure about. A person decides.
+   - Getting sick after a visit counts, even if the writer does not name a cause.
+   - So does staff using physical force.
+   - Signs of a fake review are repeated, generic praise with no details about the
+     visit. Short praise alone is fine.
 
 ## Urgent safety claims
 

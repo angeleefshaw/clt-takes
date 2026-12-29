@@ -4,12 +4,15 @@ An AI scanner that decides whether an anonymous take on a local bar, club or
 restaurant is safe to publish. It is the first piece of a planned voting app for
 Charlotte, NC.
 
-**Status:** early. The rules and first labeled posts are here. The scanner is not
-built yet.
+**Status:** early. The rules, labeled posts and first scanner are here. In its
+first full test, on Claude Haiku 5.5, it matched 51 of 57 labels and showed one post
+that should have been hidden. The rules and two labels have changed since then.
 
 - [Content rules](docs/content-rules.md): what gets published, flagged, held or blocked
 - [Labeled posts](evals/posts.jsonl): made-up posts with the correct decision,
   used to score the scanner
+- [Unseen posts](evals/unseen.jsonl): labeled posts kept apart and not used to tune the
+  rules, for a fairer score. Add `--posts evals/unseen.jsonl` to score them
 - [Draft posts](evals/drafts.jsonl): written and labeled by AI, waiting for a
   person to check them before they count
 
@@ -31,9 +34,36 @@ in every new clone, because git does not copy hooks.
 Copy `.env.example` to `.env`, add your real key to `.env`, then run:
 
 ```
-uv run --env-file .env python -m clt_takes
+uv run --env-file .env python -m clt_takes "The patio is great"
 uv run python -m pytest
 ```
+
+The first command sends the post to Claude and costs a small amount. The tests use
+fake answers, so they are free and need no key.
+
+## How the scanner works
+
+1. It sends Claude the content rules and one post.
+2. Claude answers with a decision and a short reason.
+3. If the answer is missing, broken or unfinished, the post is held for a person.
+
+The post is sent as data, separate from the rules, to make it harder for a post to
+give the scanner instructions. That lowers the risk but does not remove it.
+
+## Score the scanner
+
+This compares the scanner's decisions with the labeled posts. Every run calls Claude
+and costs money, so start with a few posts:
+
+```
+uv run --env-file .env python -m clt_takes.score --limit 5
+uv run --env-file .env python -m clt_takes.score
+uv run --env-file .env python -m clt_takes.score --model claude-opus-5-6
+```
+
+The number to watch is "Shown when it should be hidden". Those are the mistakes that
+could hurt someone. The last command tries a stronger model that costs about 40 times
+as much.
 
 ## How secrets are protected
 
