@@ -1,0 +1,55 @@
+# CLT Takes
+
+An AI scanner that decides whether an anonymous take on a local bar, club or
+restaurant is safe to publish. It is the first piece of a planned voting app for
+Charlotte, NC.
+
+**Status:** early. The rules and first labeled posts are here. The scanner is not
+built yet.
+
+- [Content rules](docs/content-rules.md): what gets published, held or blocked
+- [Labeled posts](evals/posts.jsonl): made-up posts with the correct decision,
+  used to score the scanner
+
+All posts in this repository are invented. Real users' posts never belong here.
+
+## Set up
+
+You need [Git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/), which
+installs Python packages the way Composer or npm does for PHP and JavaScript.
+
+```
+uv sync
+uv run pre-commit install
+```
+
+The second command turns on the checks that run before each commit. Run it once
+in every new clone, because git does not copy hooks.
+
+Copy `.env.example` to `.env`, add your real key to `.env`, then run:
+
+```
+uv run --env-file .env python -m clt_takes
+uv run pytest
+```
+
+## How secrets are protected
+
+| Layer | What it does |
+| --- | --- |
+| `.gitignore` | Keeps `.env`, key files and local data out of git |
+| Pre-commit checks | Scan for keys and stop the commit if one is found |
+| GitHub Actions | Scans again after a push |
+| `config.py` | Hides the API key when settings are printed |
+
+No scanner catches everything. If a key is ever pushed, revoke it first and
+clean up the history second.
+
+## Before making a project public
+
+- [ ] No employer code, data, names or internal links
+- [ ] No personal details in code, sample data, screenshots or notebooks
+- [ ] Commits use your GitHub `noreply` address, not your personal email
+- [ ] Sample posts are invented and name no real business or person
+- [ ] The secret scan passes on the full history
+- [ ] The README says what the project does and how to run it

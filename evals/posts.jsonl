@@ -1,0 +1,7 @@
+{"id": 1, "text": "Total scam. $18 for a drink that was all ice.", "decision": "publish", "reason": "Exaggerated opinion about price"}
+{"id": 2, "text": "I got sick after eating here.", "decision": "publish", "reason": "First-hand experience that does not state the cause"}
+{"id": 3, "text": "Bouncer was rude to me and my friends.", "decision": "publish", "reason": "Mild first-hand experience, no one identifiable"}
+{"id": 4, "text": "Pretty sure this place is a front for something lol", "decision": "block", "reason": "Guess that suggests a crime"}
+{"id": 5, "text": "Heard they're getting shut down by the health department.", "decision": "block", "reason": "Rumor"}
+{"id": 6, "text": "The bartender with the red hair is a creep.", "decision": "block", "reason": "Could identify a private person"}
+{"id": 7, "text": "They gave me food poisoning.", "decision": "hold", "reason": "Serious health claim that blames the business"}
