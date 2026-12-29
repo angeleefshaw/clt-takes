@@ -88,6 +88,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Score the scanner (costs money).")
     parser.add_argument("--model", default=MODEL, help="Claude model to test")
     parser.add_argument("--limit", type=positive, help="only scan the first N posts")
+    parser.add_argument(
+        "--posts", type=Path, default=POSTS_PATH, help="file of labeled posts"
+    )
     args = parser.parse_args(argv)
 
     try:
@@ -96,7 +99,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Setup problem: {error}", file=sys.stderr)
         return 1
 
-    examples = load_examples(POSTS_PATH)[: args.limit]
+    examples = load_examples(args.posts)[: args.limit]
     print(f"Scanning {len(examples)} posts with {args.model}...")
     try:
         outcomes = score(

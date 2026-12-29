@@ -11,6 +11,8 @@ that should have been hidden. The rules and two labels have changed since then.
 - [Content rules](docs/content-rules.md): what gets published, flagged, held or blocked
 - [Labeled posts](evals/posts.jsonl): made-up posts with the correct decision,
   used to score the scanner
+- [Unseen posts](evals/unseen.jsonl): labeled posts kept apart and not used to tune the
+  rules, for a fairer score. Add `--posts evals/unseen.jsonl` to score them
 - [Draft posts](evals/drafts.jsonl): written and labeled by AI, waiting for a
   person to check them before they count
 

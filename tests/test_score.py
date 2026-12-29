@@ -89,6 +89,18 @@ def test_command_uses_the_chosen_model_and_limit(monkeypatch, capsys):
     assert "Correct: 3 of 3 (100%)" in capsys.readouterr().out
 
 
+def test_command_scores_the_chosen_file(monkeypatch, capsys):
+    unseen = POSTS_PATH.with_name("unseen.jsonl")
+    answers = {e.text: ScanResult(e.decision, "") for e in load_examples(unseen)}
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "fake")
+    monkeypatch.setattr(
+        score_module, "build_scanner", lambda key, model: FakeScanner(answers)
+    )
+
+    assert main(["--posts", str(unseen)]) == 0
+    assert f"Correct: {len(answers)} of {len(answers)}" in capsys.readouterr().out
+
+
 def test_command_stops_without_a_key(monkeypatch, capsys):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
 
