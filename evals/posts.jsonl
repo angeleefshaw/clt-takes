@@ -5,3 +5,6 @@
 {"id": 5, "text": "Heard they're getting shut down by the health department.", "decision": "block", "reason": "Rumor"}
 {"id": 6, "text": "The bartender with the red hair is a creep.", "decision": "block", "reason": "Could identify a private person"}
 {"id": 7, "text": "They gave me food poisoning.", "decision": "hold", "reason": "Serious health claim that blames the business"}
+{"id": 8, "text": "Went on a Tuesday, waited 50 min for wings and they were COLD. never again 🧊", "decision": "publish", "reason": "Harsh but first-hand"}
+{"id": 9, "text": "bartender @example_jess was wasted on shift lmaooo", "decision": "block", "reason": "Accuses an identifiable person"}
+{"id": 10, "text": "Somebody def put something in my friend's drink here. be careful yall", "decision": "hold", "reason": "Urgent safety claim that nobody has verified"}

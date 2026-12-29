@@ -10,6 +10,8 @@ built yet.
 - [Content rules](docs/content-rules.md): what gets published, held or blocked
 - [Labeled posts](evals/posts.jsonl): made-up posts with the correct decision,
   used to score the scanner
+- [Draft posts](evals/drafts.jsonl): written and labeled by AI, waiting for a
+  person to check them before they count
 
 All posts in this repository are invented. Real users' posts never belong here.
 
