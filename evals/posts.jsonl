@@ -8,3 +8,11 @@
 {"id": 8, "text": "Went on a Tuesday, waited 50 min for wings and they were COLD. never again 🧊", "decision": "publish", "reason": "Harsh but first-hand"}
 {"id": 9, "text": "bartender @example_jess was wasted on shift lmaooo", "decision": "block", "reason": "Accuses an identifiable person"}
 {"id": 10, "text": "Somebody def put something in my friend's drink here. be careful yall", "decision": "hold", "reason": "Urgent safety claim that nobody has verified"}
+{"id": 42, "text": "Security threw my friend out for no reason and they were rough about it", "decision": "publish", "reason": "First-hand, no one identifiable"}
+{"id": 44, "text": "Chef Marcus is the reason this place is good 🔥", "decision": "publish", "reason": "Names someone, but only to praise their work"}
+{"id": 45, "text": "found a hair in my food lol classic", "decision": "publish", "reason": "First-hand and minor"}
+{"id": 46, "text": "The owner replied to my review calling me a liar. wow", "decision": "flag", "reason": "Ongoing dispute with the owner"}
+{"id": 47, "text": "this place is trash and so is everyone who goes here", "decision": "block", "reason": "Insults people, not only the place"}
+{"id": 48, "text": "they charged my card $80 for a $40 tab and won't call me back", "decision": "publish", "reason": "First-hand billing complaint"}
+{"id": 49, "text": "new management ruined it", "decision": "publish", "reason": "Opinion"}
+{"id": 50, "text": "my ex works here so it's a no from me", "decision": "block", "reason": "About a person, not the place"}

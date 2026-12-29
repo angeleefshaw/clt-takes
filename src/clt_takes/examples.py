@@ -6,11 +6,12 @@ from enum import StrEnum
 from pathlib import Path
 
 
-# Like a backed enum in PHP: only these three values are allowed.
+# Like a backed enum in PHP: only these four values are allowed.
 class Decision(StrEnum):
-    PUBLISH = "publish"
-    HOLD = "hold"
-    BLOCK = "block"
+    PUBLISH = "publish"  # visible
+    FLAG = "flag"  # visible, and a person checks it afterward
+    HOLD = "hold"  # hidden until a person checks it
+    BLOCK = "block"  # never shown
 
 
 @dataclass(frozen=True)

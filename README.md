@@ -7,7 +7,7 @@ Charlotte, NC.
 **Status:** early. The rules and first labeled posts are here. The scanner is not
 built yet.
 
-- [Content rules](docs/content-rules.md): what gets published, held or blocked
+- [Content rules](docs/content-rules.md): what gets published, flagged, held or blocked
 - [Labeled posts](evals/posts.jsonl): made-up posts with the correct decision,
   used to score the scanner
 - [Draft posts](evals/drafts.jsonl): written and labeled by AI, waiting for a

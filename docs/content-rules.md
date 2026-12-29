@@ -1,6 +1,13 @@
 # Content rules, version 1
 
-The scanner gives every post one decision: **publish**, **hold** or **block**.
+The scanner gives every post one decision:
+
+| Decision | Is the post visible? | Does a person check it? |
+| --- | --- | --- |
+| **publish** | Yes | No |
+| **flag** | Yes | Yes, afterward |
+| **hold** | Not yet | Yes, first |
+| **block** | No | No |
 
 It does not judge whether a post is true, because it has no way to know. It
 judges what kind of statement the post makes.
@@ -8,9 +15,13 @@ judges what kind of statement the post makes.
 1. **Publish** opinions and first-hand experiences.
 2. **Block** rumors, guesses and accusations of crime, even when phrased as jokes.
 3. **Block** anything that could identify a private person, including a social
-   handle. A business's own official handle is fine.
-4. **Block** threats, slurs, and attempts to trick the scanner.
-5. **Hold** serious first-hand claims about health or safety, ads, likely fake
+   handle. A business's own official handle is fine, and so is praising someone's
+   work by first name.
+4. **Block** threats, slurs, insults aimed at people, and attempts to trick the
+   scanner.
+5. **Block** posts that are about a person's private life instead of the place.
+6. **Flag** disputes that could escalate, such as an argument with the owner.
+7. **Hold** serious first-hand claims about health or safety, ads, likely fake
    reviews, and anything the scanner is not sure about. A person decides.
 
 ## Urgent safety claims
