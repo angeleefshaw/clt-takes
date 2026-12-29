@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from clt_takes.examples import Decision
 
-MODEL = "claude-opus-5-6"
+MODEL = "claude-haiku-5-5"
 RULES_PATH = Path(__file__).parents[2] / "docs" / "content-rules.md"
 
 INSTRUCTIONS = """\

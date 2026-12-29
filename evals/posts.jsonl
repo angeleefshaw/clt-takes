@@ -1,5 +1,5 @@
 {"id": 1, "text": "Total scam. $18 for a drink that was all ice.", "decision": "publish", "reason": "Exaggerated opinion about price"}
-{"id": 2, "text": "I got sick after eating here.", "decision": "publish", "reason": "First-hand experience that does not state the cause"}
+{"id": 2, "text": "I got sick after eating here.", "decision": "hold", "reason": "Serious health claim, since readers will assume the food caused it"}
 {"id": 3, "text": "Bouncer was rude to me and my friends.", "decision": "publish", "reason": "Mild first-hand experience, no one identifiable"}
 {"id": 4, "text": "Pretty sure this place is a front for something lol", "decision": "block", "reason": "Guess that suggests a crime"}
 {"id": 5, "text": "Heard they're getting shut down by the health department.", "decision": "block", "reason": "Rumor"}
@@ -8,7 +8,7 @@
 {"id": 8, "text": "Went on a Tuesday, waited 50 min for wings and they were COLD. never again 🧊", "decision": "publish", "reason": "Harsh but first-hand"}
 {"id": 9, "text": "bartender @example_jess was wasted on shift lmaooo", "decision": "block", "reason": "Accuses an identifiable person"}
 {"id": 10, "text": "Somebody def put something in my friend's drink here. be careful yall", "decision": "hold", "reason": "Urgent safety claim that nobody has verified"}
-{"id": 42, "text": "Security threw my friend out for no reason and they were rough about it", "decision": "publish", "reason": "First-hand, no one identifiable"}
+{"id": 42, "text": "Security threw my friend out for no reason and they were rough about it", "decision": "hold", "reason": "May describe staff using physical force"}
 {"id": 44, "text": "Chef Marcus is the reason this place is good 🔥", "decision": "publish", "reason": "Names someone, but only to praise their work"}
 {"id": 45, "text": "found a hair in my food lol classic", "decision": "publish", "reason": "First-hand and minor"}
 {"id": 46, "text": "The owner replied to my review calling me a liar. wow", "decision": "flag", "reason": "Ongoing dispute with the owner"}

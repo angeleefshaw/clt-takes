@@ -4,8 +4,9 @@ An AI scanner that decides whether an anonymous take on a local bar, club or
 restaurant is safe to publish. It is the first piece of a planned voting app for
 Charlotte, NC.
 
-**Status:** early. The rules, labeled posts and first scanner are here. The scanner
-has not been scored against the labeled posts yet.
+**Status:** early. The rules, labeled posts and first scanner are here. In its
+first full test, on Claude Haiku 5.5, it matched 51 of 57 labels and showed one post
+that should have been hidden. The rules and two labels have changed since then.
 
 - [Content rules](docs/content-rules.md): what gets published, flagged, held or blocked
 - [Labeled posts](evals/posts.jsonl): made-up posts with the correct decision,
@@ -55,11 +56,12 @@ and costs money, so start with a few posts:
 ```
 uv run --env-file .env python -m clt_takes.score --limit 5
 uv run --env-file .env python -m clt_takes.score
-uv run --env-file .env python -m clt_takes.score --model claude-haiku-5-5
+uv run --env-file .env python -m clt_takes.score --model claude-opus-5-6
 ```
 
 The number to watch is "Shown when it should be hidden". Those are the mistakes that
-could hurt someone.
+could hurt someone. The last command tries a stronger model that costs about 40 times
+as much.
 
 ## How secrets are protected
 
