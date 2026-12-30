@@ -6,8 +6,8 @@ import anthropic
 import httpx2
 import pytest
 
-from clt_takes.examples import Decision
-from clt_takes.scanner import RULES_PATH, Scanner
+from clt_takes.examples import Decision, Rule
+from clt_takes.scanner import INSTRUCTIONS, RULES_PATH, Scanner
 
 
 def make_scanner(respond):
@@ -39,8 +39,10 @@ def reply(text, stop_reason="end_turn"):
     )
 
 
-def verdict(decision, reason="Because"):
-    return json.dumps({"reason": reason, "decision": decision})
+def verdict(decision, rule="none", urgent=False):
+    return json.dumps(
+        {"reason": "Because", "decision": decision, "rule": rule, "urgent": urgent}
+    )
 
 
 @pytest.mark.parametrize("decision", list(Decision))
@@ -58,6 +60,7 @@ def test_returns_each_decision(decision):
         reply("not json"),
         reply('{"reason": "Cut off", "deci'),
         reply(verdict("maybe")),
+        reply(verdict("block", rule="made up")),
         reply('{"decision": "publish"}'),
         reply(None),
         # Even a readable "publish" is ignored if Claude did not finish normally.
@@ -93,6 +96,28 @@ def test_setup_mistakes_are_not_hidden(status):
 
     with pytest.raises(anthropic.APIStatusError):
         scanner.scan("Good wings")
+
+
+def test_passes_on_the_rule_and_urgency():
+    answer = reply(verdict("hold", rule="safety", urgent=True))
+    result = make_scanner(lambda request: answer).scan("The railing is loose")
+
+    assert result.rule == Rule.SAFETY
+    assert result.urgent
+
+
+@pytest.mark.parametrize("decision", ["publish", "flag"])
+def test_urgent_post_is_never_shown(decision):
+    answer = reply(verdict(decision, urgent=True))
+    result = make_scanner(lambda request: answer).scan("The railing is loose")
+
+    assert result.decision == Decision.HOLD
+    assert result.rule == Rule.SAFETY
+    assert result.urgent
+
+
+def test_every_rule_is_explained_to_claude():
+    assert all(f"- {rule}: " in INSTRUCTIONS for rule in Rule)
 
 
 def test_empty_post_is_held_without_calling_claude():

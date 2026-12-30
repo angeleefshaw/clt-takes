@@ -5,8 +5,9 @@ restaurant is safe to publish. It is the first piece of a planned voting app for
 Charlotte, NC.
 
 **Status:** early. The rules, labeled posts and first scanner are here. In its
-first full test, on Claude Haiku 5.5, it matched 51 of 57 labels and showed one post
-that should have been hidden. The rules and two labels have changed since then.
+latest test, on Claude Haiku 5.5, it matched 77 of 78 labels and showed no post that
+should have been hidden. The rules were tuned on most of those posts, so expect lower
+scores on new ones: it matched 14 of 15 when it first saw a fresh set.
 
 - [Content rules](docs/content-rules.md): what gets published, flagged, held or blocked
 - [Labeled posts](evals/posts.jsonl): made-up posts with the correct decision,
@@ -44,7 +45,8 @@ fake answers, so they are free and need no key.
 ## How the scanner works
 
 1. It sends Claude the content rules and one post.
-2. Claude answers with a decision and a short reason.
+2. Claude answers with a decision, a private note for the reviewer, the rule that
+   applied and whether the post is urgent. The rule picks the message the writer sees.
 3. If the answer is missing, broken or unfinished, the post is held for a person.
 
 The post is sent as data, separate from the rules, to make it harder for a post to

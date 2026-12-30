@@ -5,6 +5,7 @@ import sys
 import anthropic
 
 from clt_takes.config import ConfigError, load_settings
+from clt_takes.messages import message_for
 from clt_takes.scanner import build_scanner
 
 
@@ -26,7 +27,10 @@ def main() -> int:
         print(f"Claude rejected the request: {error.message}", file=sys.stderr)
         return 1
 
-    print(f"{result.decision}: {result.reason}")
+    urgent = ", urgent" if result.urgent else ""
+    print(f"{result.decision} ({result.rule}{urgent}): {result.reason}")
+    if message := message_for(result):
+        print(f"The writer sees: {message}")
     return 0
 
 

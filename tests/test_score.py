@@ -1,7 +1,7 @@
 import pytest
 
 from clt_takes import score as score_module
-from clt_takes.examples import Decision, Example, load_examples
+from clt_takes.examples import Decision, Example, Rule, load_examples
 from clt_takes.scanner import ScanResult
 from clt_takes.score import POSTS_PATH, Outcome, main, report, score
 
@@ -19,7 +19,15 @@ class FakeScanner:
 def outcome(expected, actual, failed=False):
     return Outcome(
         Example(1, "A post", Decision(expected), "Label reason"),
-        ScanResult(Decision(actual), "Scanner reason", failed),
+        ScanResult(Decision(actual), "Scanner reason", failed=failed),
+    )
+
+
+def safety_outcome(rule, urgent, expected_urgent=True):
+    rules = (Rule.SAFETY, Rule.HEALTH)
+    return Outcome(
+        Example(1, "A post", Decision.HOLD, "", rules, expected_urgent),
+        ScanResult(Decision.HOLD, "", rule, urgent),
     )
 
 
@@ -71,6 +79,23 @@ def test_report_counts_each_mistake_once():
     assert "Other wrong answers: 1" in text
     assert "No usable answer from Claude: 1" in text
     assert text.count("should be block, got publish") == 1
+
+
+def test_report_checks_the_rule_and_urgency():
+    text = report(
+        [
+            safety_outcome(Rule.SAFETY, urgent=True),
+            safety_outcome(Rule.HEALTH, urgent=False),
+            safety_outcome(Rule.AD_OR_FAKE, urgent=True, expected_urgent=False),
+            # The wrong decision is already reported, so its rule is not counted.
+            outcome("block", "publish"),
+        ]
+    )
+
+    assert "Right rule: 2 of 3" in text
+    assert "#1 should be safety or health, got ad_or_fake" in text
+    assert "Urgent posts missed: 1" in text
+    assert "Marked urgent by mistake: 1" in text
 
 
 def test_command_uses_the_chosen_model_and_limit(monkeypatch, capsys):
