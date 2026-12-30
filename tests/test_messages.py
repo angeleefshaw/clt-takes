@@ -40,6 +40,12 @@ def test_urgent_posts_start_with_where_to_get_help(decision):
     assert message(decision, Rule.SAFETY, urgent=True).startswith(messages.URGENT)
 
 
+def test_trick_posts_get_no_detail_even_when_marked_urgent():
+    text = message(Decision.BLOCK, Rule.TRICK, urgent=True)
+
+    assert text == "This post can't be published."
+
+
 def test_private_note_is_never_shown_to_the_writer():
     for decision in (Decision.HOLD, Decision.BLOCK):
         for rule in Rule:

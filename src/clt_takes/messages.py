@@ -38,6 +38,6 @@ def message_for(result: ScanResult) -> str | None:
     else:
         return None
 
-    if result.urgent:
+    if result.urgent and result.rule != Rule.TRICK:
         parts.insert(0, URGENT)
     return " ".join(part for part in parts if part)
