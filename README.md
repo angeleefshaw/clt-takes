@@ -44,7 +44,8 @@ fake answers, so they are free and need no key.
 ## How the scanner works
 
 1. It sends Claude the content rules and one post.
-2. Claude answers with a decision and a short reason.
+2. Claude answers with a decision, a private note for the reviewer, the rule that
+   applied and whether the post is urgent. The rule picks the message the writer sees.
 3. If the answer is missing, broken or unfinished, the post is held for a person.
 
 The post is sent as data, separate from the rules, to make it harder for a post to

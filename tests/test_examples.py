@@ -2,7 +2,12 @@ from pathlib import Path
 
 import pytest
 
-from clt_takes.examples import Decision, load_examples
+from clt_takes.examples import (
+    BLOCK_RULES,
+    HOLD_RULES,
+    Decision,
+    load_examples,
+)
 
 EVALS = Path(__file__).parent.parent / "evals"
 POSTS = EVALS / "posts.jsonl"
@@ -18,6 +23,18 @@ def test_labeled_posts_are_valid():
     assert len({example.id for example in examples}) == len(examples)
     assert len({example.text for example in examples}) == len(examples)
     assert all(example.reason for example in examples)
+
+
+def test_hidden_posts_have_rules_that_fit_their_decision():
+    allowed = {Decision.BLOCK: BLOCK_RULES, Decision.HOLD: HOLD_RULES}
+
+    for example in load_examples(POSTS) + load_examples(UNSEEN):
+        if example.decision in allowed:
+            assert example.rules, example.id
+            assert set(example.rules) <= allowed[example.decision], example.id
+        else:
+            assert not example.rules, example.id
+            assert not example.urgent, example.id
 
 
 def test_every_decision_has_an_example():
