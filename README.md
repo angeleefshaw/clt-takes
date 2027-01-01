@@ -1,120 +1,133 @@
 # CLT Takes
 
-An AI scanner that decides whether an anonymous take on a local bar, club or
-restaurant is safe to publish. It is the first piece of a planned voting app for
-Charlotte, NC.
+Anonymous takes on Charlotte nightlife, with an AI that checks each one before it goes
+live. People post a take on a bar, club or restaurant and vote 🔥 or 🧊. Claude decides
+what is safe to show, and a person decides the ones it isn't sure about.
 
-**Status:** early. The rules, labeled posts, first scanner and a local web app are here.
-In the scanner's latest test, on Claude Haiku 5.5, it matched 77 of 78 labels and showed no post that
-should have been hidden. The rules were tuned on most of those posts, so expect lower
-scores on new ones: it matched 14 of 15 when it first saw a fresh set.
+| Pick a spot | Vote on takes | Find out why | Review the rest |
+| --- | --- | --- | --- |
+| ![Home page listing spots with their share of fire votes](docs/images/home.jpg) | ![A spot's page with a form and votes on each take](docs/images/spot.jpg) | ![A blocked take, with the reason and the text ready to edit](docs/images/blocked.jpg) | ![Review page with an urgent take at the top](docs/images/review.jpg) |
 
-- [Content rules](docs/content-rules.md): what gets published, flagged, held or blocked
-- [Labeled posts](evals/posts.jsonl): made-up posts with the correct decision,
-  used to score the scanner
-- [Unseen posts](evals/unseen.jsonl): labeled posts kept apart and not used to tune the
-  rules, for a fairer score. Add `--posts evals/unseen.jsonl` to score them
-- [Draft posts](evals/drafts.jsonl): written and labeled by AI, waiting for a
-  person to check them before they count
+Every spot, take and vote shown here is made up. The screenshots use the free fake
+scanner described below.
 
-All posts in this repository are invented. Real users' posts never belong here.
+**Status:** a working demo that runs on your own computer. It is not ready for real
+users: it has no login, spam protection or way to report a take.
 
-## Set up
+## Try it for free
 
 You need [Git](https://git-scm.com) and [uv](https://docs.astral.sh/uv/), which
-installs Python packages the way Composer or npm does for PHP and JavaScript.
+installs Python packages the way Composer or npm does for PHP and JavaScript. In the
+project folder, run:
 
 ```
 uv sync
-uv run pre-commit install
-```
-
-The second command turns on the checks that run before each commit. Run it once
-in every new clone, because git does not copy hooks.
-
-Copy `.env.example` to `.env`, add your real key to `.env`, then run:
-
-```
-uv run --env-file .env python -m clt_takes "The patio is great"
-uv run python -m pytest
-```
-
-The first command sends the post to Claude and costs a small amount. The tests use
-fake answers, so they are free and need no key.
-
-## Try the app
-
-```
 uv run python -m clt_takes.web
 ```
 
-Open http://127.0.0.1:5000, pick a spot and post a take. Press Ctrl+C to stop.
+Open http://127.0.0.1:5000, pick a spot and post a take. Open
+http://127.0.0.1:5000/review to approve or reject the takes being held. Press Ctrl+C to
+stop.
 
-This is free and needs no key, because the app uses a fake scanner that only looks for
-keywords. The bottom of each page lists them. It shows how the app behaves, not how well
-Claude judges a take.
+This needs no API key, because the app uses a fake scanner that only looks for keywords.
+The bottom of each page lists them. It shows how the app behaves, not how well Claude
+judges a take.
 
-The app runs only on your computer. Takes are saved in `data/takes.sqlite`, which git
-ignores. For a blocked take, the app keeps only a count of the rule it broke, not the
-text. The spots are made up.
+## How a take gets checked
 
-### Use real Claude
+Claude gets the [content rules](docs/content-rules.md) and one take, and picks a decision:
+
+| Decision | What happens | Example |
+| --- | --- | --- |
+| Publish | Goes live | "patio is elite, drinks are mid 🔥" |
+| Flag | Goes live, and a person checks it afterward | "manager and I got into it over the cover charge" |
+| Hold | Stays hidden until a person checks it | "I got sick after eating here." |
+| Block | Never shown, and the text isn't saved | "Heard they're getting shut down by the health department." |
+
+It also names the rule that applied, which picks the message the writer sees, and says
+whether the take is urgent. Urgent takes, such as a spiked drink, go to the top of the
+review page, and the writer is told where to get help.
+
+## Decisions worth explaining
+
+- **When in doubt, a person decides.** If Claude's answer is missing, cut off or
+  unreadable, the take is held. It is never published by accident.
+- **The rules came first.** They are written in plain language, and the same file is sent
+  to Claude, so the rules people read are the rules the scanner gets.
+- **The scanner is measured, not trusted.** It is scored against labeled posts. The
+  number that matters most is how many harmful posts it would have shown.
+- **People learn why, except when they try to cheat.** Blocked writers see what to change.
+  Someone trying to trick the scanner only learns that the post can't be published.
+- **Takes are treated as data.** Each one is sent separately from the rules, which makes
+  it harder, though not impossible, for a take to give Claude instructions.
+- **Less is stored.** Blocked and rejected text is not kept, only a count for each reason.
+  Votes use a random browser ID that says nothing about the person.
+- **Costs stay small.** The fake scanner is the default, tests never call Claude, and the
+  app stops asking Claude after 25 takes each time it starts.
+
+## How well it works
+
+Results on Claude Haiku 5.5, a small and cheap model:
+
+| Test | Right decision | Shown when it should be hidden |
+| --- | --- | --- |
+| First full test | 51 of 57 | 1 |
+| 15 posts it had never seen | 14 of 15 | 0 |
+| Latest test, after improving the rules | 77 of 78 | 0 |
+
+The 14 of 15 is the fairest number. The rules were improved using mistakes from the other
+posts, and later from that set too, so expect new posts to score lower than 77 of 78.
+These are small samples, and they do not prove the scanner is safe on its own.
+
+## Use real Claude
+
+Copy `.env.example` to `.env`, add your Anthropic API key to `.env`, then run:
 
 ```
 uv run --env-file .env python -m clt_takes.web --real
 ```
 
-This needs your key in `.env` and costs money. Each take you post is sent to Anthropic.
-The bottom of each page says which scanner is checking takes.
+This costs money, and each take you post is sent to Anthropic. After 25 takes, the rest
+are held for review. The count starts again each time you start the app, so also set a
+spending limit in the Claude Console.
 
-The app asks Claude about 25 takes at most, then holds the rest for review. The count
-starts again each time you start the app, so also set a spending limit in the Claude
-Console. If Claude can't be reached or rejects the request, the take is held.
+To check one post without the app:
 
-### Vote on takes
+```
+uv run --env-file .env python -m clt_takes "The patio is great"
+```
 
-Tap 🔥 if you agree with a take or 🧊 if you don't. Tap again to undo. The home page shows
-the share of 🔥 votes across each spot's takes.
-
-Each browser gets one vote per take. The app remembers it with a random ID in a cookie,
-which is set on the first vote and says nothing about the person. Clearing cookies allows
-another vote, so this needs stronger protection before going online.
-
-### Review takes
-
-Open http://127.0.0.1:5000/review to check takes the scanner was not sure about. Urgent
-ones come first.
-
-- **Held takes** are hidden. Approve one to make it live, or reject it.
-- **Flagged takes** are already live. Keep them up or take them down.
-
-Rejecting a take deletes its text and keeps only a count of the reason. There is no login
-yet, so the app must not go online as it is.
-
-## How the scanner works
-
-1. It sends Claude the content rules and one post.
-2. Claude answers with a decision, a private note for the reviewer, the rule that
-   applied and whether the post is urgent. The rule picks the message the writer sees.
-3. If the answer is missing, broken or unfinished, the post is held for a person.
-
-The post is sent as data, separate from the rules, to make it harder for a post to
-give the scanner instructions. That lowers the risk but does not remove it.
-
-## Score the scanner
-
-This compares the scanner's decisions with the labeled posts. Every run calls Claude
-and costs money, so start with a few posts:
+To score the scanner against the labeled posts, start with a few:
 
 ```
 uv run --env-file .env python -m clt_takes.score --limit 5
 uv run --env-file .env python -m clt_takes.score
-uv run --env-file .env python -m clt_takes.score --model claude-opus-5-6
+uv run --env-file .env python -m clt_takes.score --posts evals/unseen.jsonl
 ```
 
-The number to watch is "Shown when it should be hidden". Those are the mistakes that
-could hurt someone. The last command tries a stronger model that costs about 40 times
-as much.
+Add `--model claude-opus-5-6` to try a stronger model that costs about 40 times as much.
+
+## Work on the code
+
+```
+uv run pre-commit install
+uv run python -m pytest
+```
+
+The first command turns on the checks that run before each commit. Run it once in every
+new clone, because git does not copy hooks. The tests are free and need no key.
+
+| Where | What it holds |
+| --- | --- |
+| [`docs/content-rules.md`](docs/content-rules.md) | What gets published, flagged, held or blocked |
+| [`src/clt_takes/scanner.py`](src/clt_takes/scanner.py) | Asks Claude about a take |
+| [`src/clt_takes/web.py`](src/clt_takes/web.py) | The web app, built with Flask |
+| [`src/clt_takes/store.py`](src/clt_takes/store.py) | Saves takes and votes with SQLite |
+| [`evals/posts.jsonl`](evals/posts.jsonl) | 57 made-up posts with the right decision for each |
+| [`evals/unseen.jsonl`](evals/unseen.jsonl) | 21 more, first written to test the rules on new posts |
+
+Takes you post are saved in `data/takes.sqlite`, which git ignores. Real users' posts
+never belong in this repository.
 
 ## How secrets are protected
 
@@ -122,17 +135,16 @@ as much.
 | --- | --- |
 | `.gitignore` | Keeps `.env`, key files and local data out of git |
 | Pre-commit checks | Scan for keys and stop the commit if one is found |
-| GitHub Actions | Scans again after a push |
+| GitHub Actions | Scans the full history on each pull request and on `main` |
 | `config.py` | Hides the API key when settings are printed |
 
 No scanner catches everything. If a key is ever pushed, revoke it first and
 clean up the history second.
 
-## Before making a project public
+## How it was built
 
-- [ ] No employer code, data, names or internal links
-- [ ] No personal details in code, sample data, screenshots or notebooks
-- [ ] Commits use your GitHub `noreply` address, not your personal email
-- [ ] Sample posts are invented and name no real business or person
-- [ ] The secret scan passes on the full history
-- [ ] The README says what the project does and how to run it
+Built with [Claude Code](https://claude.com/claude-code), one small pull request at a
+time. Claude wrote the code and drafted the rules, posts and labels. A person decided what to
+build and approved the rules, the labels and each merge.
+
+Released under the [MIT license](LICENSE).
