@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% set headings = {"live": "Your take is live 🔥", "held": "On hold for a quick check", "blocked": "That one can't go up"} %}
+{% block title %}{{ headings[outcome] }} | CLT Takes{% endblock %}
+{% block content %}
+<section class="result {{ outcome }}">
+  <h1>{{ headings[outcome] }}</h1>
+  <p>{{ message or "Thanks for weighing in on " ~ spot.name ~ "." }}</p>
+</section>
+{% if outcome == "blocked" %}
+{% with label = "Want to change it?" %}{% include "form.html" %}{% endwith %}
+{% endif %}
+<a class="back" href="{{ url_for('show_spot', slug=spot.slug) }}">← Back to {{ spot.name }}</a>
+{% endblock %}

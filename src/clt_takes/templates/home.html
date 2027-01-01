@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Hot or not, Charlotte?</h1>
+<p class="lead">Pick a spot. Read the takes. Leave your own.</p>
+<ul class="spots">
+  {% for spot in spots %}
+  <li>
+    <a href="{{ url_for('show_spot', slug=spot.slug) }}">
+      <span class="kind">{{ spot.kind }}</span>
+      <strong>{{ spot.name }}</strong>
+      <span>{{ spot.pitch }}</span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
