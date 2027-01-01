@@ -13,8 +13,8 @@
   <main>
     {% block content %}{% endblock %}
   </main>
-  {% if fake_keywords %}
   <footer>
+    {% if fake_keywords %}
     <details>
       <summary>Test mode: a pretend scanner is checking takes</summary>
       <p>It only looks for these words. Put one in a take to see what happens. Anything else goes live.</p>
@@ -24,8 +24,10 @@
         {% endfor %}
       </ul>
     </details>
+    {% else %}
+    <p><strong>Real Claude is checking takes</strong> ({{ model }}). Each take you post is sent to Anthropic.</p>
+    {% endif %}
     <p>Every spot here is made up. <a href="{{ url_for('review') }}">Review held and flagged takes</a></p>
   </footer>
-  {% endif %}
 </body>
 </html>
