@@ -1,9 +1,9 @@
 # Before making the repository public
 
 Checked on January 1, 2027, across every file, the full Git history and the text of pull
-requests 1 to 8. Check again if much has changed since then.
+requests 1 to 9. Check again if much has changed since then.
 
-- [ ] No employer code, data, names or internal links (only the owner can confirm this)
+- [x] No employer code, data, names or internal links (confirmed by the owner)
 - [x] No personal details in code, sample data or screenshots
 - [x] Commits use a GitHub `noreply` address, not a personal email
 - [x] Sample posts are invented, and a web search for the spot names found no real
