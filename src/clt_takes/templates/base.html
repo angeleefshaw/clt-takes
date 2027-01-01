@@ -1,14 +1,17 @@
+{% from "icons.html" import flame %}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17131c">
   <title>{% block title %}CLT Takes{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="top">
-    <a class="logo" href="{{ url_for('home') }}"><span aria-hidden="true">🔥</span> CLT Takes <span aria-hidden="true">🧊</span></a>
+    <a class="logo" href="{{ url_for('home') }}">{{ flame() }}CLT Takes</a>
+    {% if request.endpoint != "home" %}<a href="{{ url_for('home') }}">All spots</a>{% endif %}
   </header>
   <main>
     {% block content %}{% endblock %}

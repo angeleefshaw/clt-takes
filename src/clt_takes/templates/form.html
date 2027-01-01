@@ -1,9 +1,11 @@
-<form method="post" action="{{ url_for('post_take', slug=spot.slug) }}">
-  <label for="text">{{ label }}</label>
-  <textarea id="text" name="text" rows="4" maxlength="{{ max_length }}" required
-    aria-describedby="{% if error %}error {% endif %}hint"{% if error %} aria-invalid="true"{% endif %}>
+<form class="post" method="post" action="{{ url_for('post_take', slug=spot.slug) }}">
+  <label for="text"{% if not error and not text %} class="sr-only"{% endif %}>{{ label }}</label>
+  <div class="composer">
+    <textarea id="text" name="text" rows="{{ 3 if text else 1 }}" maxlength="{{ max_length }}" required placeholder="{{ label }}"
+      aria-describedby="{% if error %}error {% endif %}hint"{% if error %} aria-invalid="true"{% endif %}>
 {{ text }}</textarea>
+    <button>Post</button>
+  </div>
   {% if error %}<p class="error" id="error">{{ error }}</p>{% endif %}
   <p class="hint" id="hint">Anonymous, up to {{ max_length }} characters. Talk about the spot, not a person.</p>
-  <button>Post it</button>
 </form>

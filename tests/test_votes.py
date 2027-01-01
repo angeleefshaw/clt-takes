@@ -162,6 +162,6 @@ def test_home_shows_each_spots_heat(browser, store):
 
     page = browser.get("/").text
 
-    assert "67% 🔥 (3 votes)" in page
-    assert "0% 🔥 (1 vote)" in page
+    assert "67% hot (3 votes)" in page
+    assert "running 0% hot (1 vote)" in page
     assert page.count("No votes yet") == 3

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% set headings = {"live": "Your take is live 🔥", "held": "On hold for a quick check", "blocked": "That one can't go up"} %}
+{% set headings = {"live": "Your take is live", "held": "On hold for a quick check", "blocked": "That one can't go up"} %}
 {% block title %}{{ headings[outcome] }} | CLT Takes{% endblock %}
 {% block content %}
 <section class="result {{ outcome }}">
