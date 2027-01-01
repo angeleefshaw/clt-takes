@@ -3,6 +3,7 @@
 import sqlite3
 from collections.abc import Iterator
 from contextlib import contextmanager
+from dataclasses import dataclass
 from pathlib import Path
 
 from clt_takes.examples import VISIBLE, Decision, Rule
@@ -23,7 +24,25 @@ CREATE TABLE IF NOT EXISTS blocked_counts (
     rule TEXT PRIMARY KEY,
     total INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS rejected_counts (
+    rule TEXT PRIMARY KEY,
+    total INTEGER NOT NULL
+);
 """
+
+
+@dataclass(frozen=True)
+class WaitingTake:
+    """A held or flagged take that a person still has to check."""
+
+    id: int
+    spot: str
+    text: str
+    decision: Decision
+    rule: Rule
+    reason: str
+    urgent: bool
+    created_at: str
 
 
 class Store:
@@ -37,6 +56,8 @@ class Store:
     def _connect(self) -> Iterator[sqlite3.Connection]:
         db = sqlite3.connect(self._path)
         try:
+            # Overwrite deleted text. Otherwise it can linger inside the file.
+            db.execute("PRAGMA secure_delete = ON")
             with db:  # saves the changes, or undoes them if something fails
                 yield db
         finally:
@@ -74,6 +95,52 @@ class Store:
                 (spot,),
             ).fetchall()
         return [text for text, decision in rows if decision in VISIBLE]
+
+    def waiting_takes(self) -> list[WaitingTake]:
+        """Return takes to check: urgent first, then held, then flagged."""
+        with self._connect() as db:
+            rows = db.execute(
+                "SELECT id, spot, text, decision, rule, reason, urgent, created_at "
+                "FROM takes WHERE decision IN (?, ?) "
+                "ORDER BY urgent DESC, decision = ? DESC, id",
+                (Decision.HOLD, Decision.FLAG, Decision.HOLD),
+            ).fetchall()
+        return [
+            WaitingTake(
+                id, spot, text, Decision(decision), Rule(rule), reason, bool(urgent), at
+            )
+            for id, spot, text, decision, rule, reason, urgent, at in rows
+        ]
+
+    def approve(self, take_id: int) -> bool:
+        """Make a take live. Return False if it was not waiting for a check."""
+        with self._connect() as db:
+            changed = db.execute(
+                "UPDATE takes SET decision = ? WHERE id = ? AND decision IN (?, ?)",
+                (Decision.PUBLISH, take_id, Decision.HOLD, Decision.FLAG),
+            )
+            return changed.rowcount == 1
+
+    def reject(self, take_id: int, rule: Rule) -> bool:
+        """Delete a take and count why. Return False if it was not waiting."""
+        with self._connect() as db:
+            deleted = db.execute(
+                "DELETE FROM takes WHERE id = ? AND decision IN (?, ?)",
+                (take_id, Decision.HOLD, Decision.FLAG),
+            )
+            if deleted.rowcount == 0:
+                return False
+            db.execute(
+                "INSERT INTO rejected_counts (rule, total) VALUES (?, 1) "
+                "ON CONFLICT (rule) DO UPDATE SET total = total + 1",
+                (rule,),
+            )
+            return True
+
+    def rejected_counts(self) -> dict[Rule, int]:
+        with self._connect() as db:
+            rows = db.execute("SELECT rule, total FROM rejected_counts").fetchall()
+        return {Rule(rule): total for rule, total in rows}
 
     def blocked_counts(self) -> dict[Rule, int]:
         with self._connect() as db:

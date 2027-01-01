@@ -3,11 +3,21 @@
 import secrets
 from pathlib import Path
 
-from flask import Flask, abort, redirect, render_template, request, session, url_for
+from flask import (
+    Flask,
+    abort,
+    flash,
+    redirect,
+    render_template,
+    request,
+    session,
+    url_for,
+)
 
-from clt_takes.examples import Decision
+from clt_takes.examples import Decision, Rule
 from clt_takes.fake_scanner import FakeScanner
 from clt_takes.messages import message_for
+from clt_takes.review import REJECT_REASONS, RULE_LABELS
 from clt_takes.spots import SPOTS, Spot
 from clt_takes.store import Store
 
@@ -35,7 +45,16 @@ def create_app(scanner, store: Store) -> Flask:
     app.config.update(
         MAX_CONTENT_LENGTH=16 * 1024,
         SESSION_COOKIE_SAMESITE="Lax",
+        TRUSTED_HOSTS=["127.0.0.1", "localhost"],
     )
+
+    @app.before_request
+    def refuse_forms_from_other_sites():
+        # Browsers say where a form came from. Without this check, any website open
+        # in the reviewer's browser could quietly approve or reject takes.
+        origin = request.headers.get("Sec-Fetch-Site", "same-origin")
+        if request.method == "POST" and origin != "same-origin":
+            abort(403)
 
     @app.context_processor
     def shared_values():
@@ -102,6 +121,35 @@ def create_app(scanner, store: Store) -> Flask:
             outcome=result["outcome"],
             message=result["message"],
         )
+
+    # There is no login yet, so this page must stay on this computer.
+    @app.get("/review")
+    def review():
+        return render_template(
+            "review.html",
+            takes=store.waiting_takes(),
+            rejected=store.rejected_counts(),
+            spots=SPOTS,
+            labels=RULE_LABELS,
+            reject_reasons=REJECT_REASONS,
+        )
+
+    def back_to_review(worked: bool, notice: str):
+        # Another tab may have handled the take already.
+        flash(notice if worked else "That take was already handled.")
+        return redirect(url_for("review"), code=303)
+
+    @app.post("/review/<int:take_id>/approve")
+    def approve_take(take_id):
+        return back_to_review(store.approve(take_id), "Approved. The take is live.")
+
+    @app.post("/review/<int:take_id>/reject")
+    def reject_take(take_id):
+        reason = request.form.get("reason")
+        if reason not in REJECT_REASONS:
+            abort(400, "Pick a reason from the list.")
+        worked = store.reject(take_id, Rule(reason))
+        return back_to_review(worked, "Rejected. The text is deleted.")
 
     return app
 

@@ -58,6 +58,17 @@ The app runs only on your computer. Takes are saved in `data/takes.sqlite`, whic
 ignores. For a blocked take, the app keeps only a count of the rule it broke, not the
 text. The spots are made up.
 
+### Review takes
+
+Open http://127.0.0.1:5000/review to check takes the scanner was not sure about. Urgent
+ones come first.
+
+- **Held takes** are hidden. Approve one to make it live, or reject it.
+- **Flagged takes** are already live. Keep them up or take them down.
+
+Rejecting a take deletes its text and keeps only a count of the reason. There is no login
+yet, so the app must not go online as it is.
+
 ## How the scanner works
 
 1. It sends Claude the content rules and one post.
