@@ -2,7 +2,7 @@
 [project]
 name = "clt-takes"
 version = "0.1.0"
-description = "An AI scanner that decides whether anonymous takes on local spots are safe to publish"
+description = "Anonymous takes on local spots, with an AI that checks each one before it goes live"
 readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
