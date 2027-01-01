@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Hot or not, Charlotte?</h1>
-<p class="lead">Pick a spot. Read the takes. Leave your own.</p>
+<p class="lead">Pick a spot. Vote on the takes. Leave your own.</p>
 <ul class="spots">
   {% for spot in spots %}
   <li>
@@ -9,6 +9,8 @@
       <span class="kind">{{ spot.kind }}</span>
       <strong>{{ spot.name }}</strong>
       <span>{{ spot.pitch }}</span>
+      {% set score = heat.get(spot.slug) %}
+      <span class="heat">{% if score %}Takes running {{ score.percent }}% 🔥 ({{ score.total }} vote{{ "" if score.total == 1 else "s" }}){% else %}No votes yet{% endif %}</span>
     </a>
   </li>
   {% endfor %}

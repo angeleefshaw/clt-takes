@@ -58,6 +58,15 @@ The app runs only on your computer. Takes are saved in `data/takes.sqlite`, whic
 ignores. For a blocked take, the app keeps only a count of the rule it broke, not the
 text. The spots are made up.
 
+### Vote on takes
+
+Tap 🔥 if you agree with a take or 🧊 if you don't. Tap again to undo. The home page shows
+the share of 🔥 votes across each spot's takes.
+
+Each browser gets one vote per take. The app remembers it with a random ID in a cookie,
+which is set on the first vote and says nothing about the person. Clearing cookies allows
+another vote, so this needs stronger protection before going online.
+
 ### Review takes
 
 Open http://127.0.0.1:5000/review to check takes the scanner was not sure about. Urgent

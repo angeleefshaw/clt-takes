@@ -114,6 +114,16 @@ def test_a_take_can_only_be_decided_once(browser, store):
     assert store.rejected_counts() == {}
 
 
+def test_an_old_tab_cannot_decide_a_newer_take(browser, store):
+    post(browser, HELD)
+    old = store.waiting_takes()[0]
+    store.reject(old.id, Rule.UNSURE)
+    post(browser, URGENT)
+
+    assert "already handled" in decide(browser, old, "approve").text
+    assert [take.text for take in store.waiting_takes()] == [URGENT]
+
+
 def test_opening_a_link_cannot_decide_anything(browser, store):
     post(browser, HELD)
     take = store.waiting_takes()[0]
@@ -127,7 +137,7 @@ def test_other_websites_cannot_decide_or_post(browser, store, origin):
     take = store.waiting_takes()[0]
     headers = {"Sec-Fetch-Site": origin}
 
-    for url in [f"/review/{take.id}/approve", URL]:
+    for url in [f"/review/{take.id}/approve", f"/takes/{take.id}/vote", URL]:
         response = browser.post(url, data={"text": "Hi"}, headers=headers)
         assert response.status_code == 403
     assert store.waiting_takes() == [take]
