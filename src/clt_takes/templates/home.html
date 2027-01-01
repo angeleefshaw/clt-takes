@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% from "icons.html" import flame %}
 {% block content %}
 <h1>Hot or not, Charlotte?</h1>
 <p class="lead">Pick a spot. Vote on the takes. Leave your own.</p>
@@ -6,11 +7,10 @@
   {% for spot in spots %}
   <li>
     <a href="{{ url_for('show_spot', slug=spot.slug) }}">
-      <span class="kind">{{ spot.kind }}</span>
       <strong>{{ spot.name }}</strong>
-      <span>{{ spot.pitch }}</span>
+      <span class="pitch">{{ spot.kind }}. {{ spot.pitch }}</span>
       {% set score = heat.get(spot.slug) %}
-      <span class="heat">{% if score %}Takes running {{ score.percent }}% 🔥 ({{ score.total }} vote{{ "" if score.total == 1 else "s" }}){% else %}No votes yet{% endif %}</span>
+      <span class="heat{% if not score %} none{% endif %}">{% if score %}{{ flame() }}Takes running {{ score.percent }}% hot ({{ score.total }} vote{{ "" if score.total == 1 else "s" }}){% else %}No votes yet{% endif %}</span>
     </a>
   </li>
   {% endfor %}

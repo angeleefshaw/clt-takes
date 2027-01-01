@@ -1,22 +1,21 @@
 {% extends "base.html" %}
 {% block title %}{{ spot.name }} | CLT Takes{% endblock %}
+{% from "icons.html" import flame, flake %}
 {% block content %}
-<a class="back" href="{{ url_for('home') }}">← All spots</a>
-<p class="kind">{{ spot.kind }}</p>
 <h1>{{ spot.name }}</h1>
-<p class="lead">{{ spot.pitch }}</p>
+<p class="lead">{{ spot.kind }}. {{ spot.pitch }}</p>
 
 {% with label = "What's your take?" %}{% include "form.html" %}{% endwith %}
 
 <h2>Takes</h2>
 {% if takes %}
-<p class="hint">🔥 if you agree, 🧊 if you don't. Tap again to undo.</p>
+<p class="hint">{{ flame() }} if you agree, {{ flake() }} if you don't. Tap again to undo.</p>
 <ul class="takes">
   {% for take in takes %}
   <li id="take-{{ take.id }}">
     <p class="words">{{ take.text }}</p>
     <form class="votes" method="post" action="{{ url_for('vote_on_take', take_id=take.id) }}">
-      {% for vote, icon, meaning, total in [("hot", "🔥", "Agree", take.hot), ("cold", "🧊", "Disagree", take.cold)] %}
+      {% for vote, icon, meaning, total in [("hot", flame(), "Agree", take.hot), ("cold", flake(), "Disagree", take.cold)] %}
       {% set mine = take.my_vote == vote %}
       <button class="{{ vote }}" name="vote" value="{{ 'none' if mine else vote }}" aria-pressed="{{ 'true' if mine else 'false' }}" aria-label="{{ meaning }}, {{ total }} so far">{{ icon }} {{ total }}</button>
       {% endfor %}

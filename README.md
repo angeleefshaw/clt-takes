@@ -1,12 +1,12 @@
 # CLT Takes
 
 Anonymous takes on Charlotte nightlife, with an AI that checks each one before it goes
-live. People post a take on a bar, club or restaurant and vote 🔥 or 🧊. Claude decides
+live. People post a take on a bar, club or restaurant and vote hot or cold. Claude decides
 what is safe to show, and a person decides the ones it isn't sure about.
 
 | Pick a spot | Vote on takes | Find out why | Review the rest |
 | --- | --- | --- | --- |
-| ![Home page listing spots with their share of fire votes](docs/images/home.jpg) | ![A spot's page with a form and votes on each take](docs/images/spot.jpg) | ![A blocked take, with the reason and the text ready to edit](docs/images/blocked.jpg) | ![Review page with an urgent take at the top](docs/images/review.jpg) |
+| ![Home page listing spots with their share of hot votes](docs/images/home.jpg) | ![A spot's page with a form and votes on each take](docs/images/spot.jpg) | ![A blocked take, with the reason and the text ready to edit](docs/images/blocked.jpg) | ![Review page with an urgent take at the top](docs/images/review.jpg) |
 
 Every spot, take and vote shown here is made up. The screenshots use the free fake
 scanner described below.

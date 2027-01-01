@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Review | CLT Takes{% endblock %}
 {% block content %}
-<a class="back" href="{{ url_for('home') }}">← All spots</a>
 <h1>Review</h1>
 {% for notice in get_flashed_messages() %}
 <p class="notice" role="status">{{ notice }}</p>
