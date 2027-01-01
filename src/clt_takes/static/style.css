@@ -65,9 +65,23 @@ h2 { margin: 2.25rem 0 0.75rem; font-size: 1.5rem; }
   padding: 0.85rem 1rem;
   background: var(--card);
   border-radius: 1rem 1rem 1rem 0.2rem;
-  overflow-wrap: anywhere;
-  white-space: pre-line;
+  scroll-margin-top: 1rem;
 }
+.words { margin: 0 0 0.75rem; overflow-wrap: anywhere; white-space: pre-line; }
+.votes { display: flex; gap: 0.5rem; }
+.votes button {
+  width: auto;
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: var(--card);
+  border: 3px solid var(--muted);
+  color: var(--ink);
+}
+.votes .hot:hover, .votes .hot[aria-pressed="true"] { background: #ffb59f; }
+.votes .cold:hover, .votes .cold[aria-pressed="true"] { background: var(--ice); }
+.votes [aria-pressed="true"] { border-color: var(--ink); }
+.heat { margin-top: 0.4rem; font-weight: 700; }
 .empty { color: var(--muted); }
 
 label { display: block; margin-bottom: 0.4rem; font-size: 1.2rem; font-weight: 900; }

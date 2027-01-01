@@ -1,5 +1,6 @@
 """The web app: `python -m clt_takes.web`, then open http://127.0.0.1:5000."""
 
+import re
 import secrets
 from pathlib import Path
 
@@ -19,10 +20,12 @@ from clt_takes.fake_scanner import FakeScanner
 from clt_takes.messages import message_for
 from clt_takes.review import REJECT_REASONS, RULE_LABELS
 from clt_takes.spots import SPOTS, Spot
-from clt_takes.store import Store
+from clt_takes.store import Store, Vote
 
 DATABASE = Path(__file__).parents[2] / "data" / "takes.sqlite"
 MAX_LENGTH = 500
+VOTER_COOKIE = "voter"
+ONE_YEAR = 365 * 24 * 60 * 60
 
 
 def find_spot(slug: str) -> Spot:
@@ -35,6 +38,12 @@ def problem_with(text: str) -> str | None:
     if len(text) > MAX_LENGTH:
         return f"Keep it to {MAX_LENGTH} characters. Yours has {len(text)}."
     return None
+
+
+def current_voter() -> str | None:
+    """Return this browser's random voter ID, or None if it has never voted."""
+    voter = request.cookies.get(VOTER_COOKIE, "")
+    return voter if re.fullmatch(r"[0-9a-f]{32}", voter) else None
 
 
 def create_app(scanner, store: Store) -> Flask:
@@ -73,14 +82,14 @@ def create_app(scanner, store: Store) -> Flask:
         return response
 
     def spot_page(spot: Spot, text: str = "", error: str | None = None):
-        takes = store.visible_takes(spot.slug)
+        takes = store.visible_takes(spot.slug, current_voter())
         return render_template(
             "spot.html", spot=spot, takes=takes, text=text, error=error
         )
 
     @app.get("/")
     def home():
-        return render_template("home.html", spots=SPOTS.values())
+        return render_template("home.html", spots=SPOTS.values(), heat=store.heat())
 
     @app.get("/spots/<slug>")
     def show_spot(slug):
@@ -121,6 +130,25 @@ def create_app(scanner, store: Store) -> Flask:
             outcome=result["outcome"],
             message=result["message"],
         )
+
+    @app.post("/takes/<int:take_id>/vote")
+    def vote_on_take(take_id):
+        choice = request.form.get("vote")
+        if choice not in {"none", *Vote}:
+            abort(400, "Vote hot, cold or none.")
+        voter = current_voter() or secrets.token_hex(16)
+        vote = None if choice == "none" else Vote(choice)
+        slug = store.vote(take_id, voter, vote)
+        if slug is None:
+            abort(404)
+
+        url = url_for("show_spot", slug=slug, _anchor=f"take-{take_id}")
+        response = redirect(url, code=303)
+        # A random ID that says nothing about the person. It is only set on a vote.
+        response.set_cookie(
+            VOTER_COOKIE, voter, max_age=ONE_YEAR, httponly=True, samesite="Lax"
+        )
+        return response
 
     # There is no login yet, so this page must stay on this computer.
     @app.get("/review")

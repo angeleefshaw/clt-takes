@@ -10,9 +10,18 @@
 
 <h2>Takes</h2>
 {% if takes %}
+<p class="hint">🔥 if you agree, 🧊 if you don't. Tap again to undo.</p>
 <ul class="takes">
   {% for take in takes %}
-  <li>{{ take }}</li>
+  <li id="take-{{ take.id }}">
+    <p class="words">{{ take.text }}</p>
+    <form class="votes" method="post" action="{{ url_for('vote_on_take', take_id=take.id) }}">
+      {% for vote, icon, meaning, total in [("hot", "🔥", "Agree", take.hot), ("cold", "🧊", "Disagree", take.cold)] %}
+      {% set mine = take.my_vote == vote %}
+      <button class="{{ vote }}" name="vote" value="{{ 'none' if mine else vote }}" aria-pressed="{{ 'true' if mine else 'false' }}" aria-label="{{ meaning }}, {{ total }} so far">{{ icon }} {{ total }}</button>
+      {% endfor %}
+    </form>
+  </li>
   {% endfor %}
 </ul>
 {% else %}

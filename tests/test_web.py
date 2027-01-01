@@ -131,7 +131,7 @@ def test_refreshing_the_result_does_not_post_again(browser, store):
     browser.get(first.location)
     browser.get(first.location)
 
-    assert store.visible_takes("velvet-possum") == ["Once only"]
+    assert [take.text for take in store.visible_takes("velvet-possum")] == ["Once only"]
 
 
 def test_result_page_needs_a_result_for_that_spot(browser):
@@ -143,7 +143,8 @@ def test_result_page_needs_a_result_for_that_spot(browser):
 def test_takes_are_still_there_after_a_restart(browser, database):
     post(browser, "Built to last")
 
-    assert Store(database).visible_takes("velvet-possum") == ["Built to last"]
+    takes = Store(database).visible_takes("velvet-possum")
+    assert [take.text for take in takes] == ["Built to last"]
 
 
 def test_fake_scanner_can_show_every_kind_of_result():
