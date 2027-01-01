@@ -8,6 +8,7 @@ requires-python = ">=3.12"
 license = "MIT"
 dependencies = [
     "anthropic>=2.25.0",
+    "flask>=3.1.3",
 ]
 
 # Tools needed only while developing (like require-dev).

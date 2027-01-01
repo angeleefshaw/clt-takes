@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CLT Takes{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="{{ url_for('home') }}"><span aria-hidden="true">🔥</span> CLT Takes <span aria-hidden="true">🧊</span></a>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  {% if fake_keywords %}
+  <footer>
+    <details>
+      <summary>Test mode: a pretend scanner is checking takes</summary>
+      <p>It only looks for these words. Put one in a take to see what happens. Anything else goes live.</p>
+      <ul class="keywords">
+        {% for keyword, (decision, rule) in fake_keywords.items() %}
+        <li><code>{{ keyword }}</code> {{ decision }}{% if rule != "none" %}, {{ rule | replace("_", " ") }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </details>
+    <p>Every spot here is made up.</p>
+  </footer>
+  {% endif %}
+</body>
+</html>

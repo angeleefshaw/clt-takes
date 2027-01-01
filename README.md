@@ -4,8 +4,8 @@ An AI scanner that decides whether an anonymous take on a local bar, club or
 restaurant is safe to publish. It is the first piece of a planned voting app for
 Charlotte, NC.
 
-**Status:** early. The rules, labeled posts and first scanner are here. In its
-latest test, on Claude Haiku 5.5, it matched 77 of 78 labels and showed no post that
+**Status:** early. The rules, labeled posts, first scanner and a local web app are here.
+In the scanner's latest test, on Claude Haiku 5.5, it matched 77 of 78 labels and showed no post that
 should have been hidden. The rules were tuned on most of those posts, so expect lower
 scores on new ones: it matched 14 of 15 when it first saw a fresh set.
 
@@ -41,6 +41,22 @@ uv run python -m pytest
 
 The first command sends the post to Claude and costs a small amount. The tests use
 fake answers, so they are free and need no key.
+
+## Try the app
+
+```
+uv run python -m clt_takes.web
+```
+
+Open http://127.0.0.1:5000, pick a spot and post a take. Press Ctrl+C to stop.
+
+This is free and needs no key, because the app uses a fake scanner that only looks for
+keywords. The bottom of each page lists them. It shows how the app behaves, not how well
+Claude judges a take.
+
+The app runs only on your computer. Takes are saved in `data/takes.sqlite`, which git
+ignores. For a blocked take, the app keeps only a count of the rule it broke, not the
+text. The spots are made up.
 
 ## How the scanner works
 

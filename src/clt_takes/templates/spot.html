@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ spot.name }} | CLT Takes{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← All spots</a>
+<p class="kind">{{ spot.kind }}</p>
+<h1>{{ spot.name }}</h1>
+<p class="lead">{{ spot.pitch }}</p>
+
+{% with label = "What's your take?" %}{% include "form.html" %}{% endwith %}
+
+<h2>Takes</h2>
+{% if takes %}
+<ul class="takes">
+  {% for take in takes %}
+  <li>{{ take }}</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="empty">Nobody has said anything yet. Go first.</p>
+{% endif %}
+{% endblock %}
