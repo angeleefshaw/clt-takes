@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Review | CLT Takes{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('home') }}">← All spots</a>
+<h1>Review</h1>
+{% for notice in get_flashed_messages() %}
+<p class="notice" role="status">{{ notice }}</p>
+{% endfor %}
+{% if takes %}
+<p class="lead">{{ takes | length }} waiting. Not sure about a held take? Leave it. It stays hidden.</p>
+<ul class="queue">
+  {% for take in takes %}
+  {% set held = take.decision == "hold" %}
+  <li{% if take.urgent %} class="urgent"{% endif %}>
+    <p class="kind">{% if take.urgent %}<strong class="tag">Urgent</strong> {% endif %}{{ "Held, hidden now" if held else "Flagged, live now" }}</p>
+    <h2>{{ spots[take.spot].name }}</h2>
+    <blockquote>{{ take.text }}</blockquote>
+    <dl>
+      <dt>Why it's here</dt><dd>{{ labels[take.rule] }}</dd>
+      <dt>Scanner's private note</dt><dd>{{ take.reason }}</dd>
+      <dt>Posted</dt><dd>{{ take.created_at }} UTC</dd>
+    </dl>
+    <form method="post" action="{{ url_for('approve_take', take_id=take.id) }}">
+      <button>{{ "Approve" if held else "Keep it up" }}</button>
+    </form>
+    <form class="reject" method="post" action="{{ url_for('reject_take', take_id=take.id) }}">
+      <label for="reason-{{ take.id }}">Or {{ "reject it" if held else "take it down" }} because</label>
+      <select id="reason-{{ take.id }}" name="reason" required>
+        <option value="">Pick a reason</option>
+        {% for rule, label in reject_reasons.items() %}
+        <option value="{{ rule }}">{{ label }}</option>
+        {% endfor %}
+      </select>
+      <button class="quiet">{{ "Reject and delete" if held else "Take down and delete" }}</button>
+    </form>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="lead">All caught up. Nothing needs a check.</p>
+{% endif %}
+{% if rejected %}
+<h2>Rejected so far</h2>
+<ul class="keywords">
+  {% for rule, total in rejected.items() %}
+  <li>{{ labels[rule] }}: {{ total }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
