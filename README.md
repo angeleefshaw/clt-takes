@@ -58,6 +58,19 @@ The app runs only on your computer. Takes are saved in `data/takes.sqlite`, whic
 ignores. For a blocked take, the app keeps only a count of the rule it broke, not the
 text. The spots are made up.
 
+### Use real Claude
+
+```
+uv run --env-file .env python -m clt_takes.web --real
+```
+
+This needs your key in `.env` and costs money. Each take you post is sent to Anthropic.
+The bottom of each page says which scanner is checking takes.
+
+The app asks Claude about 25 takes at most, then holds the rest for review. The count
+starts again each time you start the app, so also set a spending limit in the Claude
+Console. If Claude can't be reached or rejects the request, the take is held.
+
 ### Vote on takes
 
 Tap 🔥 if you agree with a take or 🧊 if you don't. Tap again to undo. The home page shows

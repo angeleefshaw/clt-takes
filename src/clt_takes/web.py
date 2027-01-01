@@ -1,7 +1,12 @@
-"""The web app: `python -m clt_takes.web`, then open http://127.0.0.1:5000."""
+"""The web app: `python -m clt_takes.web`, then open http://127.0.0.1:5000.
 
+It uses a free fake scanner. Add --real to check takes with Claude, which costs money.
+"""
+
+import argparse
 import re
 import secrets
+import sys
 from pathlib import Path
 
 from flask import (
@@ -15,10 +20,13 @@ from flask import (
     url_for,
 )
 
+from clt_takes.config import ConfigError, load_settings
 from clt_takes.examples import Decision, Rule
 from clt_takes.fake_scanner import FakeScanner
+from clt_takes.limited_scanner import MAX_CHECKS, LimitedScanner
 from clt_takes.messages import message_for
 from clt_takes.review import REJECT_REASONS, RULE_LABELS
+from clt_takes.scanner import MODEL, build_scanner
 from clt_takes.spots import SPOTS, Spot
 from clt_takes.store import Store, Vote
 
@@ -70,6 +78,7 @@ def create_app(scanner, store: Store) -> Flask:
         return {
             "max_length": MAX_LENGTH,
             "fake_keywords": getattr(scanner, "keywords", None),
+            "model": MODEL,
         }
 
     @app.after_request
@@ -182,6 +191,29 @@ def create_app(scanner, store: Store) -> Flask:
     return app
 
 
-if __name__ == "__main__":
+def choose_scanner(arguments: list[str]):
+    """Return the free fake scanner, unless --real asks for Claude."""
+    parser = argparse.ArgumentParser(prog="python -m clt_takes.web")
+    parser.add_argument(
+        "--real",
+        action="store_true",
+        help=f"check takes with Claude, up to {MAX_CHECKS} each run (costs money)",
+    )
+    if not parser.parse_args(arguments).real:
+        return FakeScanner()
+    return LimitedScanner(build_scanner(load_settings().anthropic_api_key))
+
+
+def main() -> int:
+    try:
+        scanner = choose_scanner(sys.argv[1:])
+    except ConfigError as error:
+        print(f"Setup problem: {error}", file=sys.stderr)
+        return 1
     # 127.0.0.1 means only this computer can open the app.
-    create_app(FakeScanner(), Store(DATABASE)).run(host="127.0.0.1", port=5000)
+    create_app(scanner, Store(DATABASE)).run(host="127.0.0.1", port=5000)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
